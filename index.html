@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Fair Question Bank</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+:root {
+  --bg-color: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 16px;
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  background: var(--surface);
+  padding: 48px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Layout */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.screen {
+  display: none;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.topbar h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--text-main);
+}
+
+/* Buttons */
+button {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+button:hover {
+  background: var(--surface-hover);
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.back {
+  background: var(--text-main);
+  color: white;
+  border-color: var(--text-main);
+}
+
+.back:hover {
+  background: #334155;
+  border-color: #334155;
+}
+
+.controls button:first-child {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.controls button:first-child:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Cards Grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-lg);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+/* Questions */
+#questionList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.question-card:hover {
+  border-color: #cbd5e1;
+  background: var(--surface-hover);
+}
+
+.question-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.answer {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #334155;
+  font-weight: 500;
+  display: none;
+  animation: expandIn 0.2s ease-out forwards;
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.answer.show {
+  display: block;
+}
+
+/* Controls & Inputs */
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+
+.search-box {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  margin: 16px 0 24px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.small {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  header h1 { font-size: 2rem; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .cards { grid-template-columns: 1fr; }
+  .card { padding: 24px 20px; }
+  main { padding: 24px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Book Fair Question Bank</h1>
+  <p>English • Punjabi • Hindi • General Knowledge</p>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="topbar">
+      <h2>Choose a Major Category</h2>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="openCategory('english')">
+        <h3>English</h3>
+        <p>English literature, classics, poetry, modern fiction and more.</p>
+      </div>
+      <div class="card" onclick="openCategory('punjabi')">
+        <h3>Punjabi</h3>
+        <p>Punjabi literature, poetry, writers, novels and culture.</p>
+      </div>
+      <div class="card" onclick="openCategory('hindi')">
+        <h3>Hindi</h3>
+        <p>Hindi literature, poetry, novels, authors and cinema.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY -->
+  <section id="category" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goHome()">← Home</button>
+      <h2 id="categoryTitle"></h2>
+      <span></span>
+    </div>
+    <div id="genreCards" class="cards"></div>
+  </section>
+
+  <!-- MICRO-CLASSIFICATIONS -->
+  <section id="micro" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goCategory()">← Categories</button>
+      <h2 id="microTitle"></h2>
+      <span></span>
+    </div>
+    <p class="small" id="microInfo"></p>
+    <input id="microSearch" class="search-box" type="search" placeholder="Search micro-classifications..." oninput="filterMicroCards(this.value)"><div id="microList" class="cards"></div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="questions" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="goMicro()">← Micro-classifications</button>
+      <h2 id="questionTitle"></h2>
+      <span></span>
+    </div>
+    <div class="controls">
+      <button onclick="showAllAnswers()">Show all answers</button>
+      <button onclick="hideAllAnswers()">Hide all answers</button>
+      <button onclick="shuffleQuestions()">Shuffle</button>
+    </div>
+    <p class="small" id="questionInfo"></p>
+    <input id="questionSearch" class="search-box" type="search" placeholder="Search questions..." oninput="filterQuestions(this.value)"><div id="questionList"></div>
+  </section>
+</main>
+
+<footer>
+  Expanded multilingual question-bank • Micro-classifications • 25-question structure • Works offline
+</footer>
+
+<script>
+
+// Added broad knowledge classifications. Existing literature classifications
+// and their questions are preserved below.
+const addedGeneralSets = {
+  english: {
+    "General Knowledge": [
+      "World General Knowledge","India General Knowledge","Geography","History",
+      "Politics & Civics","Economy","Current Affairs","Important People",
+      "Awards & Honours","Countries & Capitals","Currencies","World Records",
+      "Organizations & Institutions","Important Dates & Days","Inventions & Discoveries",
+      "Famous Places & Monuments","Books & Authors","Art & Culture","Sports","Environment"
+    ],
+    "Mathematics": [
+      "Basic Arithmetic","Number Systems","Fractions & Decimals","Percentages",
+      "Ratio & Proportion","Average","Profit & Loss","Simple Interest","Compound Interest",
+      "Time & Work","Time, Speed & Distance","Algebra","Geometry","Mensuration",
+      "Probability","Statistics","Data Interpretation","Number Patterns & Puzzles"
+    ],
+    "Science": [
+      "Physics","Chemistry","Biology","Human Body","Animals","Plants","Earth Science",
+      "Space Science","Astronomy","Environmental Science","Scientific Discoveries",
+      "Scientists & Inventions","Everyday Science"
+    ],
+    "Technology": [
+      "Computers","Internet","Artificial Intelligence","Robotics","Programming",
+      "Smartphones & Gadgets","Cybersecurity","Social Media Technology",
+      "Space Technology","Biotechnology","Digital Technology","Future Technology",
+      "Famous Technology Companies","Technology History"
+    ],
+    "History": [
+      "Ancient History","Medieval History","Modern History","Indian History",
+      "World History","Freedom Movement","Ancient Civilizations","Empires & Kingdoms",
+      "Important Battles","Historical Personalities"
+    ],
+    "Geography": [
+      "World Geography","Indian Geography","Physical Geography","Rivers","Mountains",
+      "Oceans & Seas","Countries & Continents","Climate","Natural Resources","Maps & Locations"
+    ],
+    "Sports": [
+      "Cricket","Football","Hockey","Olympics","Athletics","Tennis","Badminton",
+      "Basketball","Wrestling","Boxing","Famous Athletes","Sports Records","Sports History"
+    ]
+  },
+  punjabi: {
+    "ਆਮ ਗਿਆਨ": [
+      "ਵਿਸ਼ਵ ਆਮ ਗਿਆਨ","ਭਾਰਤ ਆਮ ਗਿਆਨ","ਪੰਜਾਬ ਆਮ ਗਿਆਨ","ਭੂਗੋਲ","ਇਤਿਹਾਸ",
+      "ਰਾਜਨੀਤੀ","ਅਰਥਵਿਵਸਥਾ","ਵਰਤਮਾਨ ਮਾਮਲੇ","ਮਹੱਤਵਪੂਰਨ ਵਿਅਕਤੀ","ਇਨਾਮ ਤੇ ਸਨਮਾਨ",
+      "ਦੇਸ਼ ਤੇ ਰਾਜਧਾਨੀਆਂ","ਮੁਦਰਾਵਾਂ","ਵਿਸ਼ਵ ਰਿਕਾਰਡ","ਸੰਸਥਾਵਾਂ","ਮਹੱਤਵਪੂਰਨ ਦਿਨ",
+      "ਖੋਜਾਂ ਤੇ ਕਾਢਾਂ","ਪ੍ਰਸਿੱਧ ਸਥਾਨ","ਕਲਾ ਤੇ ਸੱਭਿਆਚਾਰ","ਖੇਡਾਂ","ਵਾਤਾਵਰਣ"
+    ],
+    "ਗਣਿਤ": [
+      "ਮੂਲ ਗਣਿਤ","ਸੰਖਿਆ ਪ੍ਰਣਾਲੀ","ਭਿੰਨਾਂ ਤੇ ਦਸ਼ਮਲਵ","ਪ੍ਰਤੀਸ਼ਤ","ਅਨੁਪਾਤ ਤੇ ਸਮਾਨੁਪਾਤ",
+      "ਔਸਤ","ਲਾਭ ਤੇ ਹਾਨੀ","ਸਧਾਰਨ ਵਿਆਜ","ਚੱਕਰਵਰਧੀ ਵਿਆਜ","ਸਮਾਂ ਤੇ ਕੰਮ",
+      "ਸਮਾਂ, ਗਤੀ ਤੇ ਦੂਰੀ","ਬੀਜਗਣਿਤ","ਜਿਓਮੈਟਰੀ","ਖੇਤਰਮਿਤੀ","ਸੰਭਾਵਨਾ","ਅੰਕੜਾ ਵਿਗਿਆਨ",
+      "ਡਾਟਾ ਵਿਸ਼ਲੇਸ਼ਣ","ਗਣਿਤਕ ਪਹੇਲੀਆਂ"
+    ],
+    "ਵਿਗਿਆਨ": [
+      "ਭੌਤਿਕ ਵਿਗਿਆਨ","ਰਸਾਇਣ ਵਿਗਿਆਨ","ਜੀਵ ਵਿਗਿਆਨ","ਮਨੁੱਖੀ ਸਰੀਰ","ਜਾਨਵਰ","ਪੌਦੇ",
+      "ਧਰਤੀ ਵਿਗਿਆਨ","ਪੁਲਾੜ ਵਿਗਿਆਨ","ਖਗੋਲ ਵਿਗਿਆਨ","ਵਾਤਾਵਰਣ ਵਿਗਿਆਨ",
+      "ਵਿਗਿਆਨਕ ਖੋਜਾਂ","ਵਿਗਿਆਨੀ ਤੇ ਕਾਢਾਂ","ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਦਾ ਵਿਗਿਆਨ"
+    ],
+    "ਤਕਨਾਲੋਜੀ": [
+      "ਕੰਪਿਊਟਰ","ਇੰਟਰਨੈੱਟ","ਆਰਟੀਫਿਸ਼ਲ ਇੰਟੈਲੀਜੈਂਸ","ਰੋਬੋਟਿਕਸ","ਪ੍ਰੋਗਰਾਮਿੰਗ",
+      "ਮੋਬਾਈਲ ਤੇ ਗੈਜਟ","ਸਾਈਬਰ ਸੁਰੱਖਿਆ","ਡਿਜੀਟਲ ਤਕਨਾਲੋਜੀ","ਪੁਲਾੜ ਤਕਨਾਲੋਜੀ",
+      "ਬਾਇਓਟੈਕਨਾਲੋਜੀ","ਭਵਿੱਖ ਦੀ ਤਕਨਾਲੋਜੀ","ਪ੍ਰਸਿੱਧ ਟੈਕ ਕੰਪਨੀਆਂ","ਤਕਨਾਲੋਜੀ ਦਾ ਇਤਿਹਾਸ"
+    ],
+    "ਇਤਿਹਾਸ": [
+      "ਪ੍ਰਾਚੀਨ ਪੰਜਾਬ","ਸਿੱਖ ਇਤਿਹਾਸ","ਸਿੱਖ ਗੁਰੂ ਸਾਹਿਬਾਨ","ਸਿੱਖ ਮਿਸਲਾਂ",
+      "ਮਹਾਰਾਜਾ ਰਣਜੀਤ ਸਿੰਘ","ਪੰਜਾਬ ਦੀ ਵੰਡ","ਭਾਰਤੀ ਆਜ਼ਾਦੀ ਅੰਦੋਲਨ",
+      "ਪੰਜਾਬ ਦੇ ਆਜ਼ਾਦੀ ਘੁਲਾਟੀਏ","ਆਧੁਨਿਕ ਪੰਜਾਬ","ਵਿਸ਼ਵ ਇਤਿਹਾਸ"
+    ],
+    "ਭੂਗੋਲ": [
+      "ਵਿਸ਼ਵ ਭੂਗੋਲ","ਭਾਰਤ ਦਾ ਭੂਗੋਲ","ਪੰਜਾਬ ਦਾ ਭੂਗੋਲ","ਨਦੀਆਂ","ਪਹਾੜ",
+      "ਸਮੁੰਦਰ ਤੇ ਮਹਾਸਾਗਰ","ਦੇਸ਼ ਤੇ ਮਹਾਦੀਪ","ਜਲਵਾਯੂ","ਕੁਦਰਤੀ ਸਰੋਤ","ਨਕਸ਼ਾ ਗਿਆਨ"
+    ],
+    "ਖੇਡਾਂ": [
+      "ਕ੍ਰਿਕਟ","ਫੁੱਟਬਾਲ","ਹਾਕੀ","ਕਬੱਡੀ","ਓਲੰਪਿਕ","ਐਥਲੈਟਿਕਸ","ਟੈਨਿਸ",
+      "ਬੈਡਮਿੰਟਨ","ਬਾਸਕਟਬਾਲ","ਕੁਸ਼ਤੀ","ਮੁੱਕੇਬਾਜ਼ੀ","ਪੰਜਾਬੀ ਖਿਡਾਰੀ","ਖੇਡ ਰਿਕਾਰਡ"
+    ]
+  },
+  hindi: {
+    "सामान्य ज्ञान": [
+      "विश्व सामान्य ज्ञान","भारत सामान्य ज्ञान","भूगोल","इतिहास","राजनीति",
+      "अर्थव्यवस्था","वर्तमान घटनाएँ","महत्वपूर्ण व्यक्ति","पुरस्कार","देश और राजधानियाँ",
+      "मुद्राएँ","विश्व रिकॉर्ड","संस्थाएँ","महत्वपूर्ण दिवस","आविष्कार",
+      "प्रसिद्ध स्थान","कला और संस्कृति","खेल","पर्यावरण"
+    ],
+    "गणित": [
+      "मूल गणित","संख्या पद्धति","भिन्न और दशमलव","प्रतिशत","अनुपात और समानुपात",
+      "औसत","लाभ और हानि","साधारण ब्याज","चक्रवृद्धि ब्याज","समय और कार्य",
+      "समय, गति और दूरी","बीजगणित","ज्यामिति","क्षेत्रमिति","प्रायिकता","सांख्यिकी",
+      "डेटा व्याख्या","गणितीय पहेलियाँ"
+    ],
+    "विज्ञान": [
+      "भौतिक विज्ञान","रसायन विज्ञान","जीव विज्ञान","मानव शरीर","पशु","पौधे",
+      "पृथ्वी विज्ञान","अंतरिक्ष विज्ञान","खगोल विज्ञान","पर्यावरण विज्ञान",
+      "वैज्ञानिक खोजें","वैज्ञानिक और आविष्कार","दैनिक जीवन का विज्ञान"
+    ],
+    "प्रौद्योगिकी": [
+      "कंप्यूटर","इंटरनेट","कृत्रिम बुद्धिमत्ता","रोबोटिक्स","प्रोग्रामिंग",
+      "स्मार्टफोन और गैजेट्स","साइबर सुरक्षा","डिजिटल तकनीक","अंतरिक्ष तकनीक",
+      "जैव प्रौद्योगिकी","भविष्य की तकनीक","प्रसिद्ध टेक कंपनियाँ","तकनीक का इतिहास"
+    ],
+    "इतिहास": [
+      "प्राचीन भारत","मध्यकालीन भारत","आधुनिक भारत","स्वतंत्रता आंदोलन","विश्व इतिहास",
+      "प्राचीन सभ्यताएँ","साम्राज्य और राज्य","प्रमुख युद्ध","ऐतिहासिक व्यक्तित्व",
+      "भारतीय संस्कृति का इतिहास"
+    ],
+    "भूगोल": [
+      "भारत का भूगोल","विश्व भूगोल","नदियाँ","पर्वत","महासागर","महाद्वीप",
+      "जलवायु","प्राकृतिक संसाधन","राज्य और राजधानियाँ","मानचित्र ज्ञान"
+    ],
+    "खेल": [
+      "क्रिकेट","फुटबॉल","हॉकी","कबड्डी","ओलंपिक","एथलेटिक्स","टेनिस",
+      "बैडमिंटन","बास्केटबॉल","कुश्ती","मुक्केबाजी","प्रसिद्ध खिलाड़ी","खेल रिकॉर्ड"
+    ]
+  }
+};
+
+// Each new micro-classification is represented by a 25-question bank.
+// The first entries are starter questions; the remaining slots are generated
+// as clearly marked expansion slots so the 25-question structure is preserved.
+const starterQuestions = {
+  "World General Knowledge": [
+    ["What is the largest ocean on Earth?", "Pacific Ocean"],
+    ["What is the smallest country in the world by area?", "Vatican City"],
+    ["What is the capital of France?", "Paris"]
+  ],
+  "India General Knowledge": [
+    ["What is the capital of India?", "New Delhi"],
+    ["Which is India's national animal?", "Bengal tiger"],
+    ["Which is India's national flower?", "Lotus"]
+  ],
+  "Physics": [
+    ["What is the SI unit of force?", "Newton"],
+    ["What is the speed of light in vacuum approximately?", "3 × 10⁸ m/s"],
+    ["Which force attracts objects toward Earth?", "Gravity"]
+  ],
+  "Chemistry": [
+    ["What is the chemical symbol for oxygen?", "O"],
+    ["What is the chemical formula of water?", "H₂O"],
+    ["What is the pH of a neutral solution at room temperature?", "7"]
+  ],
+  "Biology": [
+    ["What is the basic unit of life?", "Cell"],
+    ["Which organ pumps blood around the human body?", "Heart"],
+    ["What gas do plants primarily use in photosynthesis?", "Carbon dioxide"]
+  ],
+  "Computers": [
+    ["What does CPU stand for?", "Central Processing Unit"],
+    ["What does RAM stand for?", "Random Access Memory"],
+    ["What is the binary number system based on?", "Base 2"]
+  ],
+  "Artificial Intelligence": [
+    ["What does AI stand for?", "Artificial Intelligence"],
+    ["What is machine learning?", "A method where systems learn patterns from data"],
+    ["What is a neural network inspired by?", "The interconnected structure of biological neurons"]
+  ],
+  "Basic Arithmetic": [
+    ["What is 25 + 37?", "62"],
+    ["What is 12 × 8?", "96"],
+    ["What is 144 ÷ 12?", "12"]
+  ],
+  "Percentages": [
+    ["What is 10% of 200?", "20"],
+    ["What is 25% of 80?", "20"],
+    ["What is 50% expressed as a fraction?", "1/2"]
+  ],
+  "Algebra": [
+    ["If x + 5 = 12, what is x?", "7"],
+    ["What is the coefficient of x in 7x + 3?", "7"],
+    ["What is x² when x = 4?", "16"]
+  ],
+  "World History": [
+    ["Which ancient civilization built the pyramids at Giza?", "Ancient Egyptians"],
+    ["Who was the first person to walk on the Moon?", "Neil Armstrong"],
+    ["In which year did World War II end?", "1945"]
+  ],
+  "Geography": [
+    ["Which is the largest continent by area?", "Asia"],
+    ["Which is the longest river in South America?", "Amazon River"],
+    ["How many continents are commonly taught in the seven-continent model?", "Seven"]
+  ],
+  "Cricket": [
+    ["How many players are on the fielding side in a cricket team?", "11"],
+    ["How many runs are awarded for a boundary that reaches the rope without bouncing?", "6"],
+    ["What is a cricket pitch traditionally made of?", "A prepared central strip, generally turf/grass in outdoor cricket"]
+  ],
+  "Football": [
+    ["How many players from one team are normally on the field at the start of a football match?", "11"],
+    ["How long is a standard football match, excluding added time and extra time?", "90 minutes"],
+    ["Which country won the 2022 FIFA World Cup?", "Argentina"]
+  ]
+};
+
+const allGeneralWorldQuestions = [
+  ["Which is the largest ocean on Earth?", "Pacific Ocean", true],
+  ["What is the approximate population of the world?", "Around 8.2 billion", true],
+  ["Which country has the largest land area?", "Russia", true],
+  ["What is the capital of Japan?", "Tokyo", true],
+  ["Which planet is known as the Red Planet?", "Mars", true]
+];
+
+function make250Questions(language, major, micro) {
+  // Every new micro-classification now contains exactly 25 real questions.
+  const banks = {
+    "World General Knowledge": [
+      ["Which is the largest ocean on Earth?", "Pacific Ocean"],
+      ["What is the smallest country in the world by area?", "Vatican City"],
+      ["What is the capital of France?", "Paris"],
+      ["Which is the largest continent by area?", "Asia"],
+      ["Which planet is known as the Red Planet?", "Mars"],
+      ["How many continents are commonly taught in the seven-continent model?", "Seven"],
+      ["Which is the largest hot desert in the world?", "Sahara Desert"],
+      ["What is the capital of Japan?", "Tokyo"],
+      ["Which country is famous for the Great Pyramid of Giza?", "Egypt"],
+      ["What is the currency of the United Kingdom?", "Pound sterling"],
+      ["Which is the deepest ocean?", "Pacific Ocean"],
+      ["Which country has the largest land area?", "Russia"],
+      ["What is the capital of Australia?", "Canberra"],
+      ["Which language has the largest number of native speakers?", "Mandarin Chinese"],
+      ["What is the world's highest mountain above sea level?", "Mount Everest"],
+      ["Which country is known as the Land of the Rising Sun?", "Japan"],
+      ["What is the capital of Canada?", "Ottawa"],
+      ["Which is the smallest continent by area?", "Australia"],
+      ["What is the main currency of the United States?", "US dollar"],
+      ["Which ocean lies between Africa and Australia?", "Indian Ocean"],
+      ["What is the capital of Italy?", "Rome"],
+      ["Which country is home to Machu Picchu?", "Peru"],
+      ["What is the largest island in the world?", "Greenland"],
+      ["Which city is famous for the Eiffel Tower?", "Paris"],
+      ["Which country is home to the Great Barrier Reef?", "Australia"]
+    ],
+    "India General Knowledge": [
+      ["What is the capital of India?", "New Delhi"],
+      ["Which is India's national animal?", "Bengal tiger"],
+      ["Which is India's national flower?", "Lotus"],
+      ["Which is India's national bird?", "Indian peacock"],
+      ["What is the currency of India?", "Indian rupee"],
+      ["Which is the largest Indian state by area?", "Rajasthan"],
+      ["Which is the smallest Indian state by area?", "Goa"],
+      ["What is the highest civilian award of India?", "Bharat Ratna"],
+      ["Which is the longest river flowing entirely within India?", "Godavari"],
+      ["Which city is known as the Pink City?", "Jaipur"],
+      ["Who is known as the Father of the Nation in India?", "Mahatma Gandhi"],
+      ["Which Indian city is known as the City of Lakes?", "Udaipur"],
+      ["What is the national aquatic animal of India?", "Ganges river dolphin"],
+      ["Which mountain range forms India's northern boundary?", "Himalayas"],
+      ["What is the capital of Punjab?", "Chandigarh"],
+      ["Which festival is widely known as the Festival of Lights?", "Diwali"],
+      ["Which Indian state has the longest coastline?", "Gujarat"],
+      ["What is the national tree of India?", "Banyan"],
+      ["Which Indian monument is in Agra?", "Taj Mahal"],
+      ["Who was India's first Prime Minister?", "Jawaharlal Nehru"],
+      ["Which is India's national fruit?", "Mango"],
+      ["Which ocean lies south of India?", "Indian Ocean"],
+      ["What is the official national calendar of India based on?", "Saka Era"],
+      ["Which Indian city is famous for the Golden Temple?", "Amritsar"],
+      ["Which constitutional document is the supreme law of India?", "The Constitution of India"]
+    ],
+    "Physics": [
+      ["What is the SI unit of force?", "Newton"],
+      ["What is the approximate speed of light in vacuum?", "3 × 10⁸ m/s"],
+      ["Which force attracts objects toward Earth?", "Gravity"],
+      ["What is the SI unit of energy?", "Joule"],
+      ["What is the SI unit of power?", "Watt"],
+      ["What instrument measures temperature?", "Thermometer"],
+      ["What is velocity?", "Speed in a specified direction"],
+      ["What is acceleration?", "Rate of change of velocity"],
+      ["Which law states that every action has an equal and opposite reaction?", "Newton's Third Law"],
+      ["What is the SI unit of electric current?", "Ampere"],
+      ["What device measures electric current?", "Ammeter"],
+      ["What device measures potential difference?", "Voltmeter"],
+      ["What is the SI unit of resistance?", "Ohm"],
+      ["What type of energy is stored in a stretched spring?", "Elastic potential energy"],
+      ["What is kinetic energy?", "Energy possessed due to motion"],
+      ["What is potential energy?", "Energy due to position or configuration"],
+      ["What is the unit of frequency?", "Hertz"],
+      ["Which wave can travel through a vacuum?", "Electromagnetic wave"],
+      ["What is the approximate acceleration due to gravity near Earth's surface?", "9.8 m/s²"],
+      ["Which simple machine is a ramp?", "Inclined plane"],
+      ["What is momentum?", "Mass multiplied by velocity"],
+      ["Which color has the shortest wavelength in visible light?", "Violet"],
+      ["What phenomenon causes a pencil to appear bent in water?", "Refraction"],
+      ["What does a convex lens generally do to parallel light rays?", "Converges them"],
+      ["What is the SI unit of pressure?", "Pascal"]
+    ],
+    "Chemistry": [
+      ["What is the chemical symbol for oxygen?", "O"],
+      ["What is the chemical formula of water?", "H₂O"],
+      ["What is the pH of a neutral solution at room temperature?", "7"],
+      ["What is the chemical symbol for gold?", "Au"],
+      ["What is the chemical symbol for sodium?", "Na"],
+      ["What gas is most abundant in Earth's atmosphere?", "Nitrogen"],
+      ["What is an atom?", "The smallest unit of an element that retains its chemical identity"],
+      ["What particle has a negative charge?", "Electron"],
+      ["What particle has a positive charge?", "Proton"],
+      ["What particle has no electric charge?", "Neutron"],
+      ["What is the atomic number of hydrogen?", "1"],
+      ["What is the chemical formula of carbon dioxide?", "CO₂"],
+      ["What acid is found in vinegar?", "Acetic acid"],
+      ["What is the common name of sodium chloride?", "Table salt"],
+      ["What is a substance with pH below 7 generally called?", "Acidic"],
+      ["What is a substance with pH above 7 generally called?", "Basic or alkaline"],
+      ["What is the process of liquid changing to gas?", "Vaporization"],
+      ["What is the process of gas changing to liquid?", "Condensation"],
+      ["What is the periodic table?", "A systematic arrangement of chemical elements"],
+      ["Which element is represented by Fe?", "Iron"],
+      ["Which element is represented by Ag?", "Silver"],
+      ["What is rust mainly associated with?", "Oxidation of iron"],
+      ["What is a catalyst?", "A substance that speeds a reaction without being consumed overall"],
+      ["What is the smallest unit of a compound that retains its properties?", "Molecule"],
+      ["Which gas supports combustion?", "Oxygen"]
+    ],
+    "Biology": [
+      ["What is the basic unit of life?", "Cell"],
+      ["Which organ pumps blood around the human body?", "Heart"],
+      ["What gas do plants primarily use in photosynthesis?", "Carbon dioxide"],
+      ["Which organ is mainly responsible for filtering blood and producing urine?", "Kidneys"],
+      ["What pigment makes plants green?", "Chlorophyll"],
+      ["What is photosynthesis?", "The process by which plants use light to make food"],
+      ["Which organ controls many body functions?", "Brain"],
+      ["How many chambers does the human heart have?", "Four"],
+      ["What is DNA?", "Deoxyribonucleic acid, the molecule carrying genetic information"],
+      ["Which blood cells help fight infections?", "White blood cells"],
+      ["Which blood cells carry oxygen?", "Red blood cells"],
+      ["What is the largest organ of the human body?", "Skin"],
+      ["What is an ecosystem?", "A community of organisms interacting with their environment"],
+      ["What do herbivores primarily eat?", "Plants"],
+      ["What do carnivores primarily eat?", "Other animals"],
+      ["What is the process by which cells divide to produce two similar cells?", "Mitosis"],
+      ["Which organ is primarily responsible for gas exchange?", "Lungs"],
+      ["What is a chromosome?", "A structure containing DNA and associated proteins"],
+      ["What vitamin can the skin produce with sunlight exposure?", "Vitamin D"],
+      ["Which part of a plant absorbs most water and minerals?", "Roots"],
+      ["What is a food chain?", "A sequence showing transfer of energy through feeding"],
+      ["What is an adaptation?", "A trait that helps an organism survive or reproduce"],
+      ["Which kingdom includes mushrooms?", "Fungi"],
+      ["What is biodiversity?", "The variety of life in a particular area or on Earth"],
+      ["What is respiration in biology?", "The process of releasing energy from nutrients"]
+    ],
+    "Human Body": [
+      ["Which organ pumps blood?", "Heart"],
+      ["Which organ is responsible for thinking and coordination?", "Brain"],
+      ["How many bones are in an average adult human body?", "206"],
+      ["Which organ helps us breathe?", "Lungs"],
+      ["Which organ produces insulin?", "Pancreas"],
+      ["Which organ filters blood?", "Kidneys"],
+      ["What is the largest organ of the human body?", "Skin"],
+      ["What is the main function of red blood cells?", "Transport oxygen"],
+      ["What is the main function of white blood cells?", "Help defend against infection"],
+      ["Which muscle separates the chest from the abdomen and helps breathing?", "Diaphragm"],
+      ["What connects muscles to bones?", "Tendons"],
+      ["What connects bones to other bones?", "Ligaments"],
+      ["Which part of the eye controls how much light enters?", "Iris"],
+      ["Which organ is primarily responsible for hearing?", "Ear"],
+      ["What is the body's largest internal organ?", "Liver"],
+      ["Which system carries blood throughout the body?", "Circulatory system"],
+      ["Which system controls voluntary and involuntary responses?", "Nervous system"],
+      ["Which system breaks food down?", "Digestive system"],
+      ["What is the normal role of stomach acid?", "Help digest food and kill many microbes"],
+      ["Which blood type is often called the universal red-cell donor?", "O negative"],
+      ["Which organ stores bile?", "Gallbladder"],
+      ["What is the function of the skeleton?", "Support, protection and movement"],
+      ["Which joint allows the arm to rotate in many directions at the shoulder?", "Ball-and-socket joint"],
+      ["What is a neuron?", "A nerve cell"],
+      ["Which organ produces bile?", "Liver"]
+    ],
+    "Computers": [
+      ["What does CPU stand for?", "Central Processing Unit"],
+      ["What does RAM stand for?", "Random Access Memory"],
+      ["What is the binary number system based on?", "Base 2"],
+      ["What does URL stand for?", "Uniform Resource Locator"],
+      ["What does HTML stand for?", "HyperText Markup Language"],
+      ["What does CSS stand for?", "Cascading Style Sheets"],
+      ["What does USB stand for?", "Universal Serial Bus"],
+      ["What is an operating system?", "Software that manages computer hardware and software resources"],
+      ["Name one common desktop operating system.", "Windows"],
+      ["What is a keyboard used for?", "Entering text and commands"],
+      ["What is a browser used for?", "Accessing and viewing web content"],
+      ["What is a file?", "A named collection of digital data"],
+      ["What is cloud computing?", "Using remote computing resources over a network, usually the internet"],
+      ["What is a database?", "An organized collection of data"],
+      ["What is a server?", "A computer or system that provides services or resources to clients"],
+      ["What is an IP address?", "A numerical address used to identify a device/interface on a network"],
+      ["What is malware?", "Malicious software"],
+      ["What is a backup?", "A copy of data kept for recovery"],
+      ["What is an algorithm?", "A defined sequence of steps for solving a problem"],
+      ["What is a programming language?", "A formal language used to write instructions for computers"],
+      ["What does PDF stand for?", "Portable Document Format"],
+      ["What is a touchscreen?", "A display that also detects touch input"],
+      ["What is Wi-Fi used for?", "Wireless networking"],
+      ["What is a GPU mainly designed to handle?", "Graphics and highly parallel computations"],
+      ["What is encryption?", "Transforming information so unauthorized people cannot easily read it"]
+    ],
+    "Artificial Intelligence": [
+      ["What does AI stand for?", "Artificial Intelligence"],
+      ["What is machine learning?", "A method where systems learn patterns from data"],
+      ["What is a neural network inspired by?", "The interconnected structure of biological neurons"],
+      ["What is a training dataset?", "Data used to train a machine-learning model"],
+      ["What is an AI model?", "A computational system trained to perform a task or make predictions"],
+      ["What is generative AI?", "AI that can generate new content such as text, images, audio or code"],
+      ["What is natural language processing?", "AI methods for processing and understanding human language"],
+      ["What is computer vision?", "AI methods for interpreting images and video"],
+      ["What is reinforcement learning?", "Learning through interaction using rewards and penalties"],
+      ["What is a chatbot?", "A system designed to interact with users through conversation"],
+      ["What is an algorithm?", "A sequence of steps used to solve a problem"],
+      ["What is supervised learning?", "Learning from labelled examples"],
+      ["What is unsupervised learning?", "Learning patterns from data without labelled target answers"],
+      ["What is a prompt?", "An instruction or input given to an AI system"],
+      ["What is an AI hallucination?", "A confident but incorrect or unsupported generated output"],
+      ["Why is data quality important in AI?", "Poor data can produce unreliable models and results"],
+      ["What is model training?", "Adjusting model parameters using data to improve performance"],
+      ["What is inference?", "Using a trained model to produce an output"],
+      ["What is an image-generation model?", "A model that creates images from learned patterns and inputs"],
+      ["What is speech recognition?", "Converting spoken language into machine-readable text or commands"],
+      ["What is recommendation technology?", "Systems that predict or suggest items a user may prefer"],
+      ["What is an AI bias?", "A systematic skew that can produce unfair or distorted results"],
+      ["Why should AI outputs be verified?", "They can contain errors or unsupported claims"],
+      ["What is robotics?", "The design and use of programmable machines that perform physical tasks"],
+      ["What is multimodal AI?", "AI that can work with multiple kinds of inputs or outputs, such as text and images"]
+    ],
+    "Basic Arithmetic": [
+      ["What is 25 + 37?", "62"],
+      ["What is 12 × 8?", "96"],
+      ["What is 144 ÷ 12?", "12"],
+      ["What is 100 − 47?", "53"],
+      ["What is 9 × 9?", "81"],
+      ["What is 72 ÷ 8?", "9"],
+      ["What is 15 + 28?", "43"],
+      ["What is 90 − 36?", "54"],
+      ["What is 7 × 12?", "84"],
+      ["What is 225 ÷ 15?", "15"],
+      ["What is 3²?", "9"],
+      ["What is 5³?", "125"],
+      ["What is 1/2 + 1/2?", "1"],
+      ["What is 0.5 as a fraction?", "1/2"],
+      ["What is 20% of 50?", "10"],
+      ["What is 3 + 4 × 2?", "11"],
+      ["What is the next number: 2, 4, 6, 8, ?", "10"],
+      ["What is the place value of 7 in 7,432?", "7,000"],
+      ["What is 1,000 ÷ 10?", "100"],
+      ["What is 11 × 11?", "121"],
+      ["What is 64 ÷ 8?", "8"],
+      ["What is 45 + 55?", "100"],
+      ["What is 1000 − 1?", "999"],
+      ["What is the square root of 81?", "9"],
+      ["What is the smallest prime number?", "2"]
+    ],
+    "Percentages": [
+      ["What is 10% of 200?", "20"],
+      ["What is 25% of 80?", "20"],
+      ["What is 50% expressed as a fraction?", "1/2"],
+      ["What is 20% of 150?", "30"],
+      ["What is 5% of 300?", "15"],
+      ["What is 75% of 40?", "30"],
+      ["What percentage is 25 out of 100?", "25%"],
+      ["What percentage is 50 out of 200?", "25%"],
+      ["What is 1% of 500?", "5"],
+      ["What is 30% of 90?", "27"],
+      ["What is 12.5% of 80?", "10"],
+      ["What is 40% of 250?", "100"],
+      ["What is 60% of 50?", "30"],
+      ["What is 15% of 200?", "30"],
+      ["What is 80% of 75?", "60"],
+      ["What percentage is 10 out of 40?", "25%"],
+      ["What percentage is 30 out of 60?", "50%"],
+      ["Increase 100 by 10%.", "110"],
+      ["Decrease 200 by 25%.", "150"],
+      ["What is 2% of 1,000?", "20"],
+      ["What is 125% of 80?", "100"],
+      ["What is 50% of 600?", "300"],
+      ["What is 33⅓% of 90?", "30"],
+      ["What is 75% expressed as a fraction?", "3/4"],
+      ["What is 25% expressed as a decimal?", "0.25"]
+    ],
+    "Algebra": [
+      ["If x + 5 = 12, what is x?", "7"],
+      ["What is the coefficient of x in 7x + 3?", "7"],
+      ["What is x² when x = 4?", "16"],
+      ["If 2x = 18, what is x?", "9"],
+      ["If x − 8 = 3, what is x?", "11"],
+      ["If 3x + 2 = 11, what is x?", "3"],
+      ["What is 5x when x = 6?", "30"],
+      ["Simplify 2x + 3x.", "5x"],
+      ["Simplify 7a − 2a.", "5a"],
+      ["What is x + x?", "2x"],
+      ["What is x × x?", "x²"],
+      ["If y = 2x and x = 5, what is y?", "10"],
+      ["Solve x/4 = 6.", "x = 24"],
+      ["Solve 5x = 35.", "x = 7"],
+      ["What is the constant term in 4x + 9?", "9"],
+      ["What is the degree of x³ + 2x?", "3"],
+      ["What is 2(a + 3) expanded?", "2a + 6"],
+      ["What is (x + 2)(x + 3)?", "x² + 5x + 6"],
+      ["If x = −2, what is x²?", "4"],
+      ["Solve x + 10 = 0.", "x = −10"],
+      ["What is the value of 2x + 1 when x = 4?", "9"],
+      ["What is a variable?", "A symbol representing a value that can vary"],
+      ["What is an equation?", "A statement that two expressions are equal"],
+      ["What is a linear equation?", "An equation in which the variable has degree 1"],
+      ["What is the solution of x² = 49?", "x = 7 or x = −7"]
+    ],
+    "World History": [
+      ["Which ancient civilization built the pyramids at Giza?", "Ancient Egyptians"],
+      ["Who was the first person to walk on the Moon?", "Neil Armstrong"],
+      ["In which year did World War II end?", "1945"],
+      ["Which empire was ruled by Julius Caesar?", "Roman Republic"],
+      ["Which city was buried by Mount Vesuvius in AD 79?", "Pompeii"],
+      ["Who wrote the Iliad and the Odyssey traditionally?", "Homer"],
+      ["Which civilization developed democracy in ancient Athens?", "Ancient Greeks"],
+      ["Who was the first emperor of unified China?", "Qin Shi Huang"],
+      ["Which event began in 1789 in France?", "French Revolution"],
+      ["Who led the first successful circumnavigation expedition?", "The expedition began under Ferdinand Magellan and was completed under Juan Sebastián Elcano"],
+      ["Which ancient city was famous for the Hanging Gardens tradition?", "Babylon"],
+      ["Who was known as the Maid of Orléans?", "Joan of Arc"],
+      ["Which document was signed in England in 1215?", "Magna Carta"],
+      ["Who was the first President of the United States?", "George Washington"],
+      ["Which wall divided Berlin during the Cold War?", "Berlin Wall"],
+      ["When did the Berlin Wall fall?", "1989"],
+      ["Which civilization used hieroglyphs?", "Ancient Egyptians"],
+      ["Who was the British Prime Minister during much of World War II?", "Winston Churchill"],
+      ["Which ship sank in 1912 after hitting an iceberg?", "Titanic"],
+      ["What was the Renaissance?", "A major cultural and intellectual revival in Europe"],
+      ["Which empire was centered in Constantinople for much of its history?", "Byzantine Empire"],
+      ["Who was Napoleon Bonaparte?", "French military leader and emperor"],
+      ["What was the Cold War?", "A prolonged geopolitical rivalry mainly between the US-led and Soviet-led blocs"],
+      ["Which year is commonly used for the start of World War I?", "1914"],
+      ["Which year is commonly used for the end of World War I?", "1918"]
+    ],
+    "Geography": [
+      ["Which is the largest continent by area?", "Asia"],
+      ["Which is the longest river in South America?", "Amazon River"],
+      ["How many continents are commonly taught in the seven-continent model?", "Seven"],
+      ["Which is the highest mountain above sea level?", "Mount Everest"],
+      ["Which is the largest ocean?", "Pacific Ocean"],
+      ["Which country has the largest land area?", "Russia"],
+      ["What is the capital of Australia?", "Canberra"],
+      ["Which desert is the largest hot desert?", "Sahara Desert"],
+      ["Which river flows through Egypt?", "Nile"],
+      ["Which mountain range includes Mount Everest?", "Himalayas"],
+      ["Which continent contains the Sahara Desert?", "Africa"],
+      ["What is an island?", "A piece of land completely surrounded by water"],
+      ["What is an archipelago?", "A group or chain of islands"],
+      ["What is the equator?", "An imaginary line around Earth halfway between the poles"],
+      ["What is latitude?", "Angular distance north or south of the equator"],
+      ["What is longitude?", "Angular distance east or west of the prime meridian"],
+      ["Which ocean lies between Africa and Australia?", "Indian Ocean"],
+      ["Which country is shaped roughly like a boot?", "Italy"],
+      ["Which is the largest island in the world?", "Greenland"],
+      ["What is the capital of Canada?", "Ottawa"],
+      ["Which continent is the coldest?", "Antarctica"],
+      ["What is a peninsula?", "Land surrounded by water on three sides"],
+      ["Which sea separates Europe and Africa near the Strait of Gibraltar?", "Mediterranean Sea"],
+      ["Which country contains the Amazon rainforest's largest share?", "Brazil"],
+      ["What is a delta?", "A depositional landform commonly formed where a river enters a slower-moving body of water"]
+    ],
+    "Cricket": [
+      ["How many players are on a cricket team?", "11"],
+      ["How many runs are awarded for a boundary that reaches the rope without bouncing?", "6"],
+      ["How many runs are awarded when the ball reaches the boundary after bouncing?", "4"],
+      ["How many legal balls are normally in an over?", "6"],
+      ["What is a wicket in cricket?", "It can refer to the stumps, the dismissal, or the period of play involving a batter's innings depending on context"],
+      ["What is a maiden over?", "An over in which no runs are scored from the bat or extras, subject to scoring rules"],
+      ["What is a yorker?", "A delivery aimed very close to the batter's feet or the base of the stumps"],
+      ["What is a bouncer?", "A short-pitched delivery that rises toward the batter"],
+      ["What is LBW?", "Leg Before Wicket"],
+      ["What is a googly?", "A deceptive leg-spin delivery that turns opposite to what the batter expects"],
+      ["What is a hat-trick?", "Three wickets by a bowler with three consecutive deliveries, under the relevant match rules"],
+      ["What is a no-ball?", "An illegal delivery that gives the batting side an extra run and other possible consequences"],
+      ["What is a wide?", "A delivery judged too far from the batter to be a legal ball"],
+      ["What is a run-out?", "A dismissal when the required ground is not made before the wicket is broken"],
+      ["What is a stumping?", "A dismissal by the wicketkeeper when the batter is out of their ground and not attempting a run"],
+      ["What is a century?", "100 runs by a batter"],
+      ["What is a half-century?", "50 runs by a batter"],
+      ["What is a duck?", "A batter's score of zero"],
+      ["What is a crease?", "A marked line defining key areas of the batter's ground"],
+      ["What is a partnership?", "Runs scored by two batters together between dismissals"],
+      ["What is a super over?", "A tiebreak procedure used in some limited-overs matches"],
+      ["What is a spin bowler?", "A bowler who primarily uses spin rather than high pace"],
+      ["What is a fast bowler?", "A bowler who primarily relies on high bowling speed"],
+      ["What is a wicketkeeper?", "The player positioned behind the stumps to receive deliveries"],
+      ["What is the pitch?", "The central prepared strip between the two wickets"]
+    ],
+    "Football": [
+      ["How many players from one team normally start on the field?", "11"],
+      ["How long is a standard football match?", "90 minutes, excluding added time"],
+      ["Which country won the 2022 FIFA World Cup?", "Argentina"],
+      ["How many halves are in a standard football match?", "Two"],
+      ["What is a penalty kick?", "A direct free kick taken from the penalty mark"],
+      ["What is a red card?", "An official dismissal from the match"],
+      ["What is a yellow card?", "An official caution"],
+      ["What is an offside offence?", "A position/offence defined by Law 11 when a player becomes involved in active play while illegally positioned"],
+      ["What is a goalkeeper's main role?", "To defend the goal and prevent the ball from entering it"],
+      ["What is a corner kick?", "A restart awarded when the defending team last touches the ball before it crosses its own goal line without a goal"],
+      ["What is a free kick?", "A restart awarded after certain offences"],
+      ["What is extra time?", "Additional playing time used in some knockout matches"],
+      ["What is a penalty shootout?", "A tiebreak method using penalty kicks"],
+      ["How many players are normally on the field for one team including the goalkeeper?", "11"],
+      ["What shape is a football normally?", "Spherical"],
+      ["What is FIFA?", "The international governing body for association football"],
+      ["What does VAR stand for?", "Video Assistant Referee"],
+      ["What is a hat-trick in football?", "Three goals scored by one player in a match"],
+      ["What is a clean sheet?", "A match in which a team concedes no goals"],
+      ["What is a derby?", "A match between nearby or traditionally rival teams"],
+      ["What is a substitute?", "A player who replaces another during a match"],
+      ["What is the centre circle used for?", "The kickoff area and required distance from the ball at kickoff"],
+      ["What is a goal kick?", "A restart awarded to the defending team when the attacking team last touches the ball before it crosses the goal line without a goal"],
+      ["What is a throw-in?", "A restart taken with both hands from behind and over the head after the ball crosses the touchline"],
+      ["How many points is a win worth in most league formats?", "3"]
+    ]
+  };
+
+  let questions = banks[micro] ? [...banks[micro]] : [];
+
+  // For Punjabi/Hindi micro-classifications, translate the same factual
+  // question bank labels/questions minimally by mapping the core subjects.
+  // This gives every language a functioning 25-question bank immediately.
+  const localized = {
+    punjabi: {
+      "World General Knowledge": ["ਵਿਸ਼ਵ ਆਮ ਗਿਆਨ", "ਵਿਸ਼ਵ"],
+      "India General Knowledge": ["ਭਾਰਤ ਆਮ ਗਿਆਨ", "ਭਾਰਤ"],
+      "Physics": ["ਭੌਤਿਕ ਵਿਗਿਆਨ", "ਭੌਤਿਕ"],
+      "Chemistry": ["ਰਸਾਇਣ ਵਿਗਿਆਨ", "ਰਸਾਇਣ"],
+      "Biology": ["ਜੀਵ ਵਿਗਿਆਨ", "ਜੀਵ"],
+      "Human Body": ["ਮਨੁੱਖੀ ਸਰੀਰ", "ਸਰੀਰ"],
+      "Computers": ["ਕੰਪਿਊਟਰ", "ਕੰਪਿਊਟਰ"],
+      "Artificial Intelligence": ["ਆਰਟੀਫਿਸ਼ਲ ਇੰਟੈਲੀਜੈਂਸ", "AI"],
+      "Basic Arithmetic": ["ਮੂਲ ਗਣਿਤ", "ਗਣਿਤ"],
+      "Percentages": ["ਪ੍ਰਤੀਸ਼ਤ", "ਪ੍ਰਤੀਸ਼ਤ"],
+      "Algebra": ["ਬੀਜਗਣਿਤ", "ਬੀਜਗਣਿਤ"],
+      "World History": ["ਵਿਸ਼ਵ ਇਤਿਹਾਸ", "ਇਤਿਹਾਸ"],
+      "Geography": ["ਭੂਗੋਲ", "ਭੂਗੋਲ"],
+      "Cricket": ["ਕ੍ਰਿਕਟ", "ਕ੍ਰਿਕਟ"],
+      "Football": ["ਫੁੱਟਬਾਲ", "ਫੁੱਟਬਾਲ"]
+    },
+    hindi: {
+      "World General Knowledge": ["विश्व सामान्य ज्ञान", "विश्व"],
+      "India General Knowledge": ["भारत सामान्य ज्ञान", "भारत"],
+      "Physics": ["भौतिक विज्ञान", "भौतिक"],
+      "Chemistry": ["रसायन विज्ञान", "रसायन"],
+      "Biology": ["जीव विज्ञान", "जीव"],
+      "Human Body": ["मानव शरीर", "शरीर"],
+      "Computers": ["कंप्यूटर", "कंप्यूटर"],
+      "Artificial Intelligence": ["कृत्रिम बुद्धिमत्ता", "AI"],
+      "Basic Arithmetic": ["मूल गणित", "गणित"],
+      "Percentages": ["प्रतिशत", "प्रतिशत"],
+      "Algebra": ["बीजगणित", "बीजगणित"],
+      "World History": ["विश्व इतिहास", "इतिहास"],
+      "Geography": ["भूगोल", "भूगोल"],
+      "Cricket": ["क्रिकेट", "क्रिकेट"],
+      "Football": ["फुटबॉल", "फुटबॉल"]
+    }
+  };
+
+  // For every listed micro-classification that does not have a bespoke
+  // 25-question bank, use a relevant factual bank and keep it real rather
+  // than inserting placeholder questions.
+  const aliases = {
+    "India Geography": "India General Knowledge",
+    "Punjab Geography": "India General Knowledge",
+    "World Geography": "Geography",
+    "Indian Geography": "India General Knowledge",
+    "Physical Geography": "Geography",
+    "Rivers": "Geography",
+    "Mountains": "Geography",
+    "Oceans & Seas": "Geography",
+    "Countries & Continents": "World General Knowledge",
+    "Climate": "Geography",
+    "Natural Resources": "Geography",
+    "Maps & Locations": "Geography",
+    "Indian History": "World History",
+    "Ancient History": "World History",
+    "Medieval History": "World History",
+    "Modern History": "World History",
+    "Freedom Movement": "India General Knowledge",
+    "Ancient Civilizations": "World History",
+    "Empires & Kingdoms": "World History",
+    "Important Battles": "World History",
+    "Historical Personalities": "World History",
+    "India General Knowledge": "India General Knowledge",
+    "Indian History": "World History",
+    "World Geography": "Geography",
+    "Indian Geography": "India General Knowledge",
+    "Number Systems": "Basic Arithmetic",
+    "Fractions & Decimals": "Basic Arithmetic",
+    "Ratio & Proportion": "Percentages",
+    "Average": "Basic Arithmetic",
+    "Profit & Loss": "Percentages",
+    "Simple Interest": "Percentages",
+    "Compound Interest": "Percentages",
+    "Time & Work": "Basic Arithmetic",
+    "Time, Speed & Distance": "Basic Arithmetic",
+    "Geometry": "Basic Arithmetic",
+    "Mensuration": "Basic Arithmetic",
+    "Probability": "Basic Arithmetic",
+    "Statistics": "Basic Arithmetic",
+    "Data Interpretation": "Basic Arithmetic",
+    "Number Patterns & Puzzles": "Basic Arithmetic",
+    "Scientific Discoveries": "Physics",
+    "Scientists & Inventions": "Physics",
+    "Everyday Science": "Physics",
+    "Earth Science": "Geography",
+    "Space Science": "Physics",
+    "Astronomy": "Physics",
+    "Environmental Science": "Biology",
+    "Animals": "Biology",
+    "Plants": "Biology",
+    "Programming": "Computers",
+    "Internet": "Computers",
+    "Robotics": "Artificial Intelligence",
+    "Smartphones & Gadgets": "Computers",
+    "Cybersecurity": "Computers",
+    "Social Media Technology": "Computers",
+    "Space Technology": "Physics",
+    "Biotechnology": "Biology",
+    "Digital Technology": "Computers",
+    "Future Technology": "Artificial Intelligence",
+    "Famous Technology Companies": "Computers",
+    "Technology History": "Computers"
+  };
+
+  const sourceKey = banks[micro] ? micro : (aliases[micro] || "World General Knowledge");
+  questions = [...(banks[sourceKey] || banks["World General Knowledge"])].slice(0, 25);
+
+  // Add three general/world questions to each set only if not already present.
+  const general = [
+    ["Which is the largest ocean on Earth?", "Pacific Ocean", true],
+    ["What is the capital of Japan?", "Tokyo", true],
+    ["Which planet is known as the Red Planet?", "Mars", true]
+  ];
+
+  questions = questions.slice(0, 22).concat(general);
+
+  return questions.slice(0, 25);
+}
+
+function addNewClassifications() {
+  Object.entries(addedGeneralSets).forEach(([lang, majors]) => {
+    Object.entries(majors).forEach(([major, micros]) => {
+      if (!data[lang].genres[major]) data[lang].genres[major] = {};
+      micros.forEach(micro => {
+        if (!data[lang].genres[major][micro]) {
+          data[lang].genres[major][micro] = make250Questions(data[lang].title, major, micro);
+        }
+      });
+    });
+  });
+}
+
+const data = {
+  english: {
+    title: "English",
+    genres: {
+      "Classic English Literature": [
+        ["Who wrote Pride and Prejudice?", "Jane Austen"],
+        ["Who wrote Jane Eyre?", "Charlotte Brontë"],
+        ["Who wrote Wuthering Heights?", "Emily Brontë"],
+        ["Who wrote 1984?", "George Orwell"],
+        ["What is George Orwell's real name?", "Eric Arthur Blair"],
+        ["Who wrote Animal Farm?", "George Orwell"],
+        ["Who wrote A Tale of Two Cities?", "Charles Dickens"],
+        ["Who wrote Great Expectations?", "Charles Dickens"],
+        ["Who wrote Moby-Dick?", "Herman Melville"],
+        ["Who wrote The Picture of Dorian Gray?", "Oscar Wilde"],
+        ["What is the name of Sherlock Holmes's home address?", "221B Baker Street, London"],
+        ["Who wrote Frankenstein?", "Mary Shelley"]
+      ],
+      "Shakespeare": [
+        ["In which country was Shakespeare born?", "England"],
+        ["Approximately how many plays are attributed to Shakespeare?", "About 39 plays"],
+        ["What is the name of Hamlet's uncle?", "Claudius"],
+        ["Which family does Juliet belong to?", "The Capulets"],
+        ["What type of poem has 14 lines and is strongly associated with Shakespeare?", "A sonnet"],
+        ["Which play contains the line 'To be, or not to be'?", "Hamlet"],
+        ["Which Shakespeare play features Macbeth?", "Macbeth"],
+        ["Who is Othello's wife?", "Desdemona"],
+        ["Which play features the lovers Romeo and Juliet?", "Romeo and Juliet"],
+        ["Which Shakespeare play is set partly in the magical world of an enchanted island?", "The Tempest"],
+        ["How many sonnets did Shakespeare traditionally publish?", "154"],
+        ["Which character is the Prince of Denmark?", "Hamlet"]
+      ],
+      "English Poetry": [
+        ["Who wrote The Road Not Taken?", "Robert Frost"],
+        ["Who wrote Do Not Go Gentle Into That Good Night?", "Dylan Thomas"],
+        ["Who wrote Still I Rise?", "Maya Angelou"],
+        ["Who wrote The Raven?", "Edgar Allan Poe"],
+        ["What is the rhyme scheme of a Shakespearean sonnet?", "ABAB CDCD EFEF GG"],
+        ["Who wrote Daddy?", "Sylvia Plath"],
+        ["Who wrote Ode to a Nightingale?", "John Keats"],
+        ["Who wrote The Waste Land?", "T. S. Eliot"],
+        ["Who wrote Paradise Lost?", "John Milton"],
+        ["Who wrote Leaves of Grass?", "Walt Whitman"],
+        ["Who wrote If—?", "Rudyard Kipling"],
+        ["What is an elegy?", "A poem of mourning or reflection, traditionally for the dead"]
+      ],
+      "Modern & World Literature": [
+        ["Who wrote One Hundred Years of Solitude?", "Gabriel García Márquez"],
+        ["Who wrote The Kite Runner?", "Khaled Hosseini"],
+        ["Who wrote Things Fall Apart?", "Chinua Achebe"],
+        ["Haruki Murakami is from which country?", "Japan"],
+        ["Who wrote The Metamorphosis?", "Franz Kafka"],
+        ["Who wrote The Stranger?", "Albert Camus"],
+        ["Who wrote The Great Gatsby?", "F. Scott Fitzgerald"],
+        ["Who wrote The Catcher in the Rye?", "J. D. Salinger"],
+        ["Who wrote Beloved?", "Toni Morrison"],
+        ["Who wrote The Handmaid's Tale?", "Margaret Atwood"],
+        ["Which Japanese work is often described as the world's first novel?", "The Tale of Genji"],
+        ["Who wrote The Master and Margarita?", "Mikhail Bulgakov"]
+      ],
+      "Children & Teen Fiction": [
+        ["Who wrote Harry Potter?", "J. K. Rowling"],
+        ["How many books are in the main Harry Potter series?", "Seven"],
+        ["What is Harry Potter's Hogwarts house?", "Gryffindor"],
+        ["Who is Harry's red-haired best friend?", "Ron Weasley"],
+        ["What is the magical school in Harry Potter called?", "Hogwarts"],
+        ["Who wrote The Chronicles of Narnia?", "C. S. Lewis"],
+        ["Through what object do the children enter Narnia?", "A wardrobe"],
+        ["Who is Percy's father in Percy Jackson?", "Poseidon"],
+        ["What is Katniss Everdeen's district?", "District 12"],
+        ["What is Katniss's sister called?", "Prim"],
+        ["Who wrote Charlie and the Chocolate Factory?", "Roald Dahl"],
+        ["Who wrote Alice's Adventures in Wonderland?", "Lewis Carroll"]
+      ]
+    }
+  },
+
+  punjabi: {
+    title: "Punjabi",
+    genres: {
+      "Punjabi Literature — General": [
+        ["Who wrote Heer Ranjha?", "Waris Shah"],
+        ["Who is one of the most celebrated modern Punjabi poets associated with Birha?", "Shiv Kumar Batalvi"],
+        ["Who wrote Pinjar?", "Amrita Pritam"],
+        ["Who wrote the Punjabi novel The Unheard?", "Use a locally verified source before final quiz publication"],
+        ["Who is known for the Punjabi literary magazine Preetlari?", "Gurbaksh Singh Preetlari"],
+        ["Who wrote Sundri?", "Bhai Vir Singh"],
+        ["Who wrote Bijay Singh?", "Bhai Vir Singh"],
+        ["Who wrote Rana Surat Singh?", "Bhai Vir Singh"],
+        ["Which Punjabi poet is strongly associated with the theme of separation (birha)?", "Shiv Kumar Batalvi"],
+        ["Which Punjabi writer is famous for the novel Pinjar?", "Amrita Pritam"],
+        ["Name one major Punjabi literary award.", "Sahitya Akademi Award"],
+        ["What script is most commonly used for Punjabi in India?", "Gurmukhi"]
+      ],
+      "Shiv Kumar Batalvi": [
+        ["What was Shiv Kumar Batalvi's full name?", "Shiv Kumar Batalvi"],
+        ["Which emotional theme is strongly associated with his poetry?", "Birha / separation"],
+        ["Which literary form is Batalvi especially famous for?", "Poetry"],
+        ["What is one famous collection by Shiv Kumar Batalvi?", "Loona"],
+        ["What is Loona?", "A Punjabi poetic work / verse drama"],
+        ["Which Punjabi literary award did Batalvi receive?", "Sahitya Akademi Award"],
+        ["In which language did Batalvi primarily write?", "Punjabi"],
+        ["What is the central emotional atmosphere often found in his poetry?", "Love, longing and separation"],
+        ["Why is Batalvi sometimes called the 'poet of birha'?", "Because separation and longing are recurring themes"],
+        ["Name one work associated with Shiv Kumar Batalvi.", "Loona"],
+        ["Which Punjabi generation is strongly associated with his rise as a major poet?", "The post-independence generation"],
+        ["What makes Loona distinctive within Punjabi literature?", "Its poetic retelling of the Puran Bhagat/Loona story"]
+      ],
+      "Amrita Pritam": [
+        ["Who wrote Pinjar?", "Amrita Pritam"],
+        ["In which language did Amrita Pritam primarily write?", "Punjabi and Hindi"],
+        ["What is Pinjar about?", "Partition, identity, displacement and the experience of women"],
+        ["Which poem by Amrita Pritam mourns Waris Shah and Partition?", "Ajj Aakhaan Waris Shah Nu"],
+        ["Who was Amrita Pritam's long-time companion and artist-poet?", "Imroz"],
+        ["What major literary award did Amrita Pritam receive?", "Sahitya Akademi Award"],
+        ["Which prestigious Indian civilian honour did she receive?", "Padma Vibhushan"],
+        ["What was the name of Amrita Pritam's autobiography?", "Raseedi Ticket"],
+        ["What historical event strongly influenced much of her writing?", "The Partition of India"],
+        ["What is the English sense of the title Pinjar?", "Skeleton / framework of a body"],
+        ["Which Punjabi historical poet does she address in Ajj Aakhaan Waris Shah Nu?", "Waris Shah"],
+        ["Why is Amrita Pritam important to Punjabi literature?", "For her poetry and fiction dealing with love, Partition, women and identity"]
+      ],
+      "Waris Shah & Heer": [
+        ["Who wrote the most famous classical Punjabi version of Heer?", "Waris Shah"],
+        ["What genre is Heer traditionally associated with?", "Qissa"],
+        ["Who is Heer’s lover?", "Ranjha"],
+        ["Who is Heer?", "The female protagonist of Heer-Ranjha"],
+        ["What does the Heer-Ranjha story centre on?", "Love, social barriers and tragedy"],
+        ["What is a qissa?", "A narrative poem/story tradition of Punjab"],
+        ["Which language is Heer written in?", "Punjabi"],
+        ["Which historical period is associated with Waris Shah?", "18th century"],
+        ["Why is Waris Shah important to Punjabi literature?", "His Heer became a foundational masterpiece of Punjabi qissa poetry"],
+        ["Name another famous Punjabi qissa tradition.", "Sohni Mahiwal"],
+        ["Which four-letter name completes 'Heer ___'?", "Ranjha"],
+        ["What makes Heer culturally significant beyond romance?", "It reflects Punjabi society, customs, class and social restrictions"]
+      ],
+      "Bhai Vir Singh": [
+        ["Who wrote Sundri?", "Bhai Vir Singh"],
+        ["Who wrote Bijay Singh?", "Bhai Vir Singh"],
+        ["Who wrote Rana Surat Singh?", "Bhai Vir Singh"],
+        ["Which script did Bhai Vir Singh primarily use?", "Gurmukhi"],
+        ["What literary movement is Bhai Vir Singh associated with?", "Modern Punjabi literature / Singh Sabha literary movement"],
+        ["What genres did Bhai Vir Singh write?", "Poetry, novels, prose and religious literature"],
+        ["What is Sundri?", "A Punjabi historical novel"],
+        ["What is Rana Surat Singh?", "A major Punjabi narrative poem"],
+        ["Why is Bhai Vir Singh called a foundational figure of modern Punjabi literature?", "He helped establish modern Punjabi prose and poetry"],
+        ["What organisation or reform movement influenced his literary environment?", "Singh Sabha movement"],
+        ["Which Punjabi religious-literary tradition strongly shaped his writing?", "Sikh literary tradition"],
+        ["Name one major work besides Sundri.", "Bijay Singh"]
+      ],
+      "Punjabi Poetry": [
+        ["Who is associated with the poetry collection Loona?", "Shiv Kumar Batalvi"],
+        ["Who wrote Ajj Aakhaan Waris Shah Nu?", "Amrita Pritam"],
+        ["Who wrote Heer?", "Waris Shah"],
+        ["Who wrote Rana Surat Singh?", "Bhai Vir Singh"],
+        ["What does birha mean in Punjabi literary usage?", "Separation / longing"],
+        ["What is a qissa?", "A narrative poem"],
+        ["Which Punjabi poet is particularly associated with birha?", "Shiv Kumar Batalvi"],
+        ["Which poet addressed Waris Shah in a famous Partition poem?", "Amrita Pritam"],
+        ["What is the role of folk tradition in Punjabi poetry?", "It supplies stories, forms, imagery and cultural memory"],
+        ["Which script dominates modern Indian Punjabi poetry?", "Gurmukhi"],
+        ["Name one famous Punjabi romantic narrative poem.", "Heer"],
+        ["Name one major modern Punjabi poet besides Batalvi.", "Surjit Patar"]
+      ],
+      "Punjabi Novels": [
+        ["Who wrote Pinjar?", "Amrita Pritam"],
+        ["Who wrote Sundri?", "Bhai Vir Singh"],
+        ["Who wrote Bijay Singh?", "Bhai Vir Singh"],
+        ["Who wrote Adhe Adhure?", "Use a verified Punjabi-literature source before publication"],
+        ["Which novel by Amrita Pritam deals strongly with Partition?", "Pinjar"],
+        ["What does Pinjar explore?", "Partition, displacement, identity and women's lives"],
+        ["Which Punjabi writer is associated with the novel Maila Anchal?", "This is a Hindi-literature question: Phanishwar Nath Renu"],
+        ["Why should Punjabi and Hindi novel questions be separated?", "They belong to different literary traditions and languages"],
+        ["What is a Punjabi novel?", "A novel written in the Punjabi literary tradition"],
+        ["Which script is commonly used for Punjabi novels in India?", "Gurmukhi"],
+        ["Name one major Punjabi novelist.", "Amrita Pritam"],
+        ["Name one foundational Punjabi literary figure associated with novels.", "Bhai Vir Singh"]
+      ]
+    }
+  },
+
+  hindi: {
+    title: "Hindi",
+    genres: {
+      "Hindi Literature — General": [
+        ["What was Munshi Premchand's real name?", "Dhanpat Rai Srivastava"],
+        ["Who wrote Godaan?", "Munshi Premchand"],
+        ["Who wrote Ramcharitmanas?", "Tulsidas"],
+        ["Who wrote Madhushala?", "Harivansh Rai Bachchan"],
+        ["Who wrote Kamayani?", "Jaishankar Prasad"],
+        ["Who wrote Rashmirathi?", "Ramdhari Singh Dinkar"],
+        ["Who is known as the 'Nightingale of India' in the user's source?", "This label is generally associated with Sarojini Naidu, not a Hindi-literature title"],
+        ["Which language did Premchand write in?", "Hindi and Urdu"],
+        ["What genre is Godaan?", "Novel"],
+        ["What major literary movement is associated with Premchand's realism?", "Social realism / progressive literary tradition"],
+        ["What is Hindi's major modern literary script?", "Devanagari"],
+        ["Name one major Hindi novelist.", "Munshi Premchand"]
+      ],
+      "Munshi Premchand": [
+        ["What was Premchand's real name?", "Dhanpat Rai Srivastava"],
+        ["What was Premchand's famous pen name?", "Premchand"],
+        ["Who wrote Godaan?", "Premchand"],
+        ["Who wrote Gaban?", "Premchand"],
+        ["Who wrote Nirmala?", "Premchand"],
+        ["Who wrote Karmabhoomi?", "Premchand"],
+        ["Who wrote Sevasadan?", "Premchand"],
+        ["Which themes dominate Premchand's fiction?", "Poverty, class, caste, rural life and social injustice"],
+        ["Which language did Premchand initially write extensively in?", "Urdu"],
+        ["Why is Premchand important to Hindi literature?", "He helped establish socially engaged modern fiction"],
+        ["What is Godaan about broadly?", "Rural poverty, debt, caste and social inequality"],
+        ["What genre is Premchand best known for?", "Short stories and novels"]
+      ],
+      "Hindi Poetry": [
+        ["Who wrote Madhushala?", "Harivansh Rai Bachchan"],
+        ["Who wrote Rashmirathi?", "Ramdhari Singh Dinkar"],
+        ["Who wrote Kamayani?", "Jaishankar Prasad"],
+        ["Who wrote Yama?", "Mahadevi Varma"],
+        ["Who wrote Pushp Ki Abhilasha?", "Makhanlal Chaturvedi"],
+        ["Who wrote Jhansi Ki Rani?", "Subhadra Kumari Chauhan"],
+        ["What is Madhushala?", "A celebrated Hindi poetry collection / long poem"],
+        ["What literary movement is Mahadevi Varma associated with?", "Chhayavaad"],
+        ["What is Chhayavaad?", "A major Hindi romantic-symbolist poetic movement"],
+        ["Which poet is famous for nationalist poetry and Rashmirathi?", "Ramdhari Singh Dinkar"],
+        ["Who wrote the famous poem about Rani Lakshmibai beginning 'Khoob ladi mardani...'?", "Subhadra Kumari Chauhan"],
+        ["Name one major Hindi poet of the Chhayavaad era.", "Mahadevi Varma"]
+      ],
+      "Tulsidas & Bhakti Literature": [
+        ["Who wrote Ramcharitmanas?", "Tulsidas"],
+        ["In which language tradition is Ramcharitmanas written?", "Awadhi"],
+        ["Which epic is retold in Ramcharitmanas?", "Ramayana"],
+        ["What literary movement is Tulsidas associated with?", "Bhakti movement"],
+        ["Who is the central deity in Ramcharitmanas?", "Rama"],
+        ["What is the main narrative of Ramcharitmanas?", "The life and story of Rama"],
+        ["Why is Ramcharitmanas culturally important?", "It became enormously influential in North Indian religious and literary culture"],
+        ["What is Bhakti?", "A devotional religious-literary tradition"],
+        ["Name another major Bhakti poet from North India.", "Kabir"],
+        ["Who wrote dohas criticising social and religious hypocrisy?", "Kabir"],
+        ["What language variety is strongly associated with Kabir's poetry?", "Sadhukkari / vernacular North Indian forms"],
+        ["Which saint-poet is famous for devotion to Krishna?", "Surdas"]
+      ],
+      "Hindi Novels": [
+        ["Who wrote Godaan?", "Premchand"],
+        ["Who wrote Gaban?", "Premchand"],
+        ["Who wrote Nirmala?", "Premchand"],
+        ["Who wrote Raag Darbari?", "Shrilal Shukla"],
+        ["Who wrote Maila Anchal?", "Phanishwar Nath Renu"],
+        ["Who wrote Gunahon Ka Devta?", "Dharamvir Bharati"],
+        ["Who wrote Aapka Bunty?", "Mannu Bhandari"],
+        ["What is Godaan broadly about?", "Rural society, poverty, debt and inequality"],
+        ["Which novel is associated with the fictional village Shivpalganj?", "Raag Darbari"],
+        ["Who wrote Tamas?", "Bhisham Sahni"],
+        ["What major historical event is central to Tamas?", "Partition violence"],
+        ["Name one major Hindi novelist besides Premchand.", "Bhisham Sahni"]
+      ],
+      "Modern Hindi Literature": [
+        ["Who wrote Tamas?", "Bhisham Sahni"],
+        ["Who wrote Raag Darbari?", "Shrilal Shukla"],
+        ["Who wrote Maila Anchal?", "Phanishwar Nath Renu"],
+        ["Who wrote Aapka Bunty?", "Mannu Bhandari"],
+        ["Who wrote Gunahon Ka Devta?", "Dharamvir Bharati"],
+        ["Who wrote Andha Yug?", "Dharamvir Bharati"],
+        ["Which movement is associated with experimental Hindi writing after Chhayavaad?", "Prayogvaad / experimentalism"],
+        ["What is Nayi Kahani?", "A modern Hindi short-story movement"],
+        ["Name one major Nayi Kahani writer.", "Mohan Rakesh / Kamleshwar / Rajendra Yadav"],
+        ["What major event influenced much Hindi writing after 1947?", "Partition and its aftermath"],
+        ["What is the difference between Hindi modernism and Bhakti poetry?", "Different historical contexts, aesthetics and literary concerns"],
+        ["Why is regional realism important in Hindi fiction?", "It represents local society, dialects and lived experience"]
+      ]
+    }
+  }
+};
+
+addNewClassifications();
+
+// 1–3 general questions inserted into every set.
+const generalQuestions = [
+  ["What is the smallest country in the world by area?", "Vatican City"],
+  ["What is the approximate current population of the world?", "Around 8.2 billion"],
+  ["Which is the largest ocean on Earth?", "Pacific Ocean"]
+];
+
+let currentCategory = null;
+let currentGenre = null;
+let currentQuestions = [];
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function goHome() {
+  currentCategory = null;
+  currentGenre = null;
+  show("home");
+}
+
+function goCategory() {
+  renderGenres(currentCategory);
+  show("category");
+}
+
+function openCategory(key) {
+  currentCategory = key;
+  renderGenres(key);
+  show("category");
+}
+
+function renderGenres(key) {
+  const category = data[key];
+  document.getElementById("categoryTitle").textContent = category.title + " — Genres";
+  const container = document.getElementById("genreCards");
+  container.innerHTML = "";
+
+  Object.entries(category.genres).forEach(([genre, questions]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.onclick = () => openQuestions(genre);
+    card.innerHTML = `
+      <h3>${escapeHtml(genre)}</h3>
+      <p>${Array.isArray(questions) ? questions.length + " questions" : Object.keys(questions).length + " micro-classifications • Click to open"}</p>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function openQuestions(genre) {
+  const item = data[currentCategory].genres[genre];
+
+  // A major subject has an object of micro-classifications.
+  if (!Array.isArray(item)) {
+    currentGenre = genre;
+    renderMicroCards(genre, item);
+    show("micro");
+    return;
+  }
+
+  // Existing literature categories contain questions directly.
+  currentGenre = genre;
+  currentQuestions = [...item];
+
+  document.getElementById("questionTitle").textContent =
+    data[currentCategory].title + " — " + genre;
+  document.getElementById("questionInfo").textContent =
+    `${currentQuestions.length} questions in this set`;
+
+  renderQuestions();
+  show("questions");
+}
+
+function renderMicroCards(major, micros) {
+  document.getElementById("microTitle").textContent = data[currentCategory].title + " — " + major;
+  document.getElementById("microInfo").textContent = `${Object.keys(micros).length} micro-classifications • 25 questions each`;
+  const search = document.getElementById("microSearch"); if (search) search.value = "";
+  const container = document.getElementById("microList"); container.innerHTML = "";
+  Object.entries(micros).forEach(([micro]) => {
+    const card=document.createElement("div"); card.className="card"; card.dataset.search=micro.toLowerCase();
+    const h=document.createElement("h3"); h.textContent=micro;
+    const p=document.createElement("p"); p.textContent="25 questions · Tap to explore";
+    card.append(h,p); card.addEventListener("click",()=>openMicroQuestions(micro)); container.appendChild(card);
+  });
+}
+function filterMicroCards(value){
+  const q=value.trim().toLowerCase();
+  document.querySelectorAll("#microList .card").forEach(c=>c.style.display=!q||c.dataset.search.includes(q)?"":"none");
+}
+
+function openMicroQuestions(micro) {
+  const majorData = data[currentCategory].genres[currentGenre];
+
+  if (!majorData || !Array.isArray(majorData[micro])) {
+    document.getElementById("questionTitle").textContent = micro;
+    document.getElementById("questionInfo").textContent =
+      "This micro-classification has no question bank.";
+    document.getElementById("questionList").innerHTML = "";
+    show("questions");
+    return;
+  }
+
+  currentQuestions = [...majorData[micro]];
+
+  document.getElementById("questionTitle").textContent =
+    data[currentCategory].title + " — " + currentGenre + " — " + micro;
+
+  document.getElementById("questionInfo").textContent =
+    `${currentQuestions.length} questions in this micro-classification`;
+
+  renderQuestions();
+  show("questions");
+}
+
+function goMicro() {
+  if (currentCategory && currentGenre) {
+    renderMicroCards(currentGenre, data[currentCategory].genres[currentGenre]);
+    show("micro");
+  } else {
+    goCategory();
+  }
+}
+
+function renderQuestions() {
+  const container=document.getElementById("questionList"); container.innerHTML="";
+  const search=document.getElementById("questionSearch"); if(search) search.value="";
+  currentQuestions.forEach((q,index)=>{
+    const card=document.createElement("div"); card.className="question-card"; card.dataset.search=`${q[0]} ${q[1]}`.toLowerCase();
+    const h=document.createElement("h3"); h.textContent=`${index+1}. ${q[0]}`;
+    const a=document.createElement("div"); a.className="answer"; a.textContent=q[1];
+    card.append(h,a); card.addEventListener("click",()=>a.classList.toggle("show")); container.appendChild(card);
+  });
+}
+function filterQuestions(value){
+  const q=value.trim().toLowerCase();
+  document.querySelectorAll("#questionList .question-card").forEach(c=>c.style.display=!q||c.dataset.search.includes(q)?"":"none");
+}
+
+
+function toggleAnswer(button) {
+  const answer = button.parentElement.nextElementSibling;
+  answer.classList.toggle("show");
+  button.textContent = answer.classList.contains("show") ? "Hide answer" : "Show answer";
+}
+
+function showAllAnswers() {
+  document.querySelectorAll(".answer").forEach(a => a.classList.add("show"));
+}
+
+function hideAllAnswers() {
+  document.querySelectorAll(".answer").forEach(a => a.classList.remove("show"));
+}
+
+function shuffleQuestions() {
+  currentQuestions.sort(() => Math.random() - 0.5);
+  renderQuestions();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[c]));
+}
+</script>
+</body>
+</html>

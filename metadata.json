@@ -1,0 +1,6 @@
+{
+  "name": "Questionnaire Builder",
+  "description": "An interactive questionnaire and survey platform with live HTML import, form editor, response tracking, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
